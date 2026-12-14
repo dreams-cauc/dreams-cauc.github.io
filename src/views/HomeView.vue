@@ -114,6 +114,13 @@
   background-color: var(--color-surface);
   color: var(--color-text);
   font-size: 0.9rem;
+  transition: transform 0.2s ease;
+  will-change: transform;
+}
+
+.skills li:hover {
+  transform: translateY(-6px);
+  color: var(--color-primary);
 }
 
 .cta {
