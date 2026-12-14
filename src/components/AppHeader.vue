@@ -1,21 +1,49 @@
 <script setup>
-import { ref, computed } from 'vue'
-import { useRoute } from 'vue-router'
+import { ref, computed, nextTick } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
 
 const route = useRoute()
+const router = useRouter()
 const menuOpen = ref(false)
+const activeSection = ref('home')
 
-const isHomeActive = computed(
-  () => route.path === '/' && (route.hash === '' || route.hash === '#home'),
-)
-const isAboutActive = computed(() => route.path === '/' && route.hash === '#about')
+const isHomeActive = computed(() => route.path === '/' && activeSection.value === 'home')
 const isReposActive = computed(() => route.path.startsWith('/repos'))
+const isAboutActive = computed(() => route.path === '/' && activeSection.value === 'about')
+
+function closeMenu() {
+  menuOpen.value = false
+}
+
+function goHome() {
+  closeMenu()
+  activeSection.value = 'home'
+  if (route.path === '/') {
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  } else {
+    router.push('/')
+  }
+}
+
+function goAbout() {
+  closeMenu()
+  activeSection.value = 'about'
+  const scrollToAbout = () =>
+    nextTick(() => {
+      document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' })
+    })
+  if (route.path === '/') {
+    scrollToAbout()
+  } else {
+    router.push('/').then(scrollToAbout)
+  }
+}
 </script>
 
 <template>
   <header class="app-header">
     <div class="header-inner">
-      <RouterLink class="brand" to="/#home" @click="menuOpen = false">dreams-cauc</RouterLink>
+      <RouterLink class="brand" to="/" @click.prevent="goHome">dreams-cauc</RouterLink>
 
       <button
         class="menu-toggle"
@@ -29,15 +57,13 @@ const isReposActive = computed(() => route.path.startsWith('/repos'))
       </button>
 
       <nav class="nav" :class="{ open: menuOpen }">
-        <RouterLink to="/#home" :class="{ active: isHomeActive }" @click="menuOpen = false"
+        <RouterLink to="/" :class="{ active: isHomeActive }" @click.prevent="goHome"
           >首页</RouterLink
         >
-        <RouterLink to="/repos" :class="{ active: isReposActive }" @click="menuOpen = false"
+        <RouterLink to="/repos" :class="{ active: isReposActive }" @click="closeMenu"
           >仓库</RouterLink
         >
-        <RouterLink to="/#about" :class="{ active: isAboutActive }" @click="menuOpen = false"
-          >关于</RouterLink
-        >
+        <a href="#" :class="{ active: isAboutActive }" @click.prevent="goAbout">关于</a>
       </nav>
     </div>
   </header>
