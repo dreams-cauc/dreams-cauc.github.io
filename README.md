@@ -1,7 +1,9 @@
-# dreams-cauc homepage
+# dreams-cauc Homepage
 
 ## Notice
+
 Stay tuned for more!
 
 ## License
-No open-source license has been added for the time being.
+
+This repository is open source under the [Apache 2.0](LICENSE) open source license.
