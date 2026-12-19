@@ -26,6 +26,9 @@ const router = createRouter({
     },
   ],
   scrollBehavior(to, from, savedPosition) {
+    if (to.query.section === 'about') {
+      return { el: '#about', behavior: 'smooth' }
+    }
     if (savedPosition) {
       return savedPosition
     }
