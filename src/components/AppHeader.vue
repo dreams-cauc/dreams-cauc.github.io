@@ -1,5 +1,5 @@
 <script setup>
-import { ref, computed, nextTick } from 'vue'
+import { ref, computed } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 
 const route = useRoute()
@@ -18,7 +18,7 @@ function closeMenu() {
 function goHome() {
   closeMenu()
   activeSection.value = 'home'
-  if (route.path === '/') {
+  if (route.path === '/' && !route.query.section) {
     window.scrollTo({ top: 0, behavior: 'smooth' })
   } else {
     router.push('/')
@@ -28,14 +28,10 @@ function goHome() {
 function goAbout() {
   closeMenu()
   activeSection.value = 'about'
-  const scrollToAbout = () =>
-    nextTick(() => {
-      document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' })
-    })
-  if (route.path === '/') {
-    scrollToAbout()
+  if (route.path === '/' && route.query.section === 'about') {
+    document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' })
   } else {
-    router.push('/').then(scrollToAbout)
+    router.push({ path: '/', query: { section: 'about' } })
   }
 }
 </script>
@@ -119,6 +115,10 @@ function goAbout() {
 .nav a.active {
   color: var(--color-primary);
   font-weight: 600;
+}
+
+.nav a:last-child {
+  padding-right: 0;
 }
 
 .menu-toggle {

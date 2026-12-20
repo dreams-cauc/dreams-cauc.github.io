@@ -1,5 +1,10 @@
 <script setup>
 import { repositories } from '@/data/repositories'
+
+const maintenanceLabel = {
+  active: '公开维护',
+  paused: '暂停维护',
+}
 </script>
 
 <template>
@@ -13,6 +18,9 @@ import { repositories } from '@/data/repositories'
           class="repo-card"
           :to="`/repos/${repo.id}`"
         >
+          <span v-if="repo.maintenance" class="maintenance-tag" :class="repo.maintenance">
+            {{ maintenanceLabel[repo.maintenance] }}
+          </span>
           <div class="card-image">
             <img :src="repo.image" :alt="repo.name" />
           </div>
@@ -49,6 +57,7 @@ import { repositories } from '@/data/repositories'
 }
 
 .repo-card {
+  position: relative;
   display: flex;
   gap: 1.5rem;
   padding: 1.25rem;
@@ -64,6 +73,27 @@ import { repositories } from '@/data/repositories'
 .repo-card:hover {
   border-color: var(--color-primary);
   transform: translateY(-2px);
+}
+
+.maintenance-tag {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  z-index: 1;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: #fff;
+}
+
+.maintenance-tag.active {
+  background-color: #67c23a;
+}
+
+.maintenance-tag.paused {
+  background-color: #f56c6c;
 }
 
 .card-image {
@@ -89,6 +119,7 @@ import { repositories } from '@/data/repositories'
 
 .card-name {
   margin: 0;
+  padding-right: 4.5rem;
   font-size: 1.25rem;
 }
 
@@ -102,6 +133,10 @@ import { repositories } from '@/data/repositories'
   .repo-card {
     flex-direction: column;
     gap: 1rem;
+  }
+
+  .card-name {
+    padding-right: 0;
   }
 
   .card-image {
