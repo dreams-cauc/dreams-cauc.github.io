@@ -18,7 +18,7 @@ function closeMenu() {
 function goHome() {
   closeMenu()
   activeSection.value = 'home'
-  if (route.path === '/') {
+  if (route.path === '/' && !route.query.section) {
     window.scrollTo({ top: 0, behavior: 'smooth' })
   } else {
     router.push('/')
@@ -28,7 +28,7 @@ function goHome() {
 function goAbout() {
   closeMenu()
   activeSection.value = 'about'
-  if (route.path === '/') {
+  if (route.path === '/' && route.query.section === 'about') {
     document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' })
   } else {
     router.push({ path: '/', query: { section: 'about' } })
