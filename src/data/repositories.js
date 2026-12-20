@@ -53,7 +53,7 @@ export const repositories = [
     description:
       '基于Cesium构建的火灾场景模拟系统，能够在三维地球上展示火灾的发生、蔓延和扑灭过程，提供直观的可视化效果，帮助用户更好地理解火灾的动态变化。',
     image: cesiumFireSenceImage,
-    gallery: [cfsCarImage, cfsMainImage],
+    gallery: [cfsMainImage, cfsCarImage],
     repoUrl: 'https://github.com/STAR-dreams/cesium-fire-scene',
     pagesUrl: 'https://star-dreams.github.io/cesium-fire-scene',
     downloadUrl: '',
