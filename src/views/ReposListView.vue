@@ -16,7 +16,7 @@ const maintenanceLabel = {
           v-for="repo in repositories"
           :key="repo.id"
           class="repo-card"
-          :to="`/repos/${repo.id}`"
+          :to="`/repo/${repo.id}`"
         >
           <span v-if="repo.maintenance" class="maintenance-tag" :class="repo.maintenance">
             {{ maintenanceLabel[repo.maintenance] }}

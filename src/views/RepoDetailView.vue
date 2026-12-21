@@ -33,7 +33,7 @@ function goPrev() {
     showToast('已经是第一个仓库')
     return
   }
-  router.push(`/repos/${prevRepo.value.id}`)
+  router.push(`/repo/${prevRepo.value.id}`)
 }
 
 function goNext() {
@@ -41,7 +41,7 @@ function goNext() {
     showToast('已经是最后一个仓库')
     return
   }
-  router.push(`/repos/${nextRepo.value.id}`)
+  router.push(`/repo/${nextRepo.value.id}`)
 }
 
 // default tab is releases
