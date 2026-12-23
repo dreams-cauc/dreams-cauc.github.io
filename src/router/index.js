@@ -15,7 +15,7 @@ const router = createRouter({
       component: () => import('../views/ReposListView.vue'),
     },
     {
-      path: '/repos/:id',
+      path: '/repo/:id',
       name: 'repo-detail',
       component: () => import('../views/RepoDetailView.vue'),
     },

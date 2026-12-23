@@ -8,7 +8,7 @@ const menuOpen = ref(false)
 const activeSection = ref('home')
 
 const isHomeActive = computed(() => route.path === '/' && activeSection.value === 'home')
-const isReposActive = computed(() => route.path.startsWith('/repos'))
+const isReposActive = computed(() => route.path.startsWith('/repo'))
 const isAboutActive = computed(() => route.path === '/' && activeSection.value === 'about')
 
 function closeMenu() {
